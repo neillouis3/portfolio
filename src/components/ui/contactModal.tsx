@@ -25,7 +25,7 @@ export default function ContactModal() {
 
   return (
     <>
-      <Button color="primary" size="md" onPress={onOpen}>
+      <Button data-intro-button="primary" color="primary" size="md" onPress={onOpen}>
         Contact me
       </Button>
       <Modal backdrop="blur" size="md" isOpen={isOpen} onClose={onClose}>

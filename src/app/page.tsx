@@ -9,7 +9,7 @@ import ProjectContent from "@/components/ui/projectContent";
 export default function Home() {
 
   return (
-    <div className="h-fit w-[60%] flex flex-col  no-scrollbar ">
+    <div data-intro-measure className="h-fit w-[60%] flex flex-col  no-scrollbar ">
       <div data-section="about" className="h-fit min-h-screen flex items-center py-16">
         <AboutContent />
       </div>

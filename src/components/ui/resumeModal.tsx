@@ -22,7 +22,7 @@ export default function ResumeModal() {
 
   return (
     <>
-      <Button size="md" variant="bordered" onPress={onOpen}>
+      <Button data-intro-button="secondary" size="md" variant="bordered" onPress={onOpen}>
         View resume
       </Button>
       <Modal backdrop="blur" size="xl" isOpen={isOpen} onClose={onClose}>

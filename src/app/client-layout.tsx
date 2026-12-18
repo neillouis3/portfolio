@@ -3,6 +3,7 @@
 import { Providers } from "./providers";
 import NavBar from "@/components/ui/navbar";
 import Footer from "@/components/ui/footer";
+import SiteIntro from "@/components/ui/siteIntro";
 import { useEffect, useRef, useState } from "react";
 import scrollIntoView from "scroll-into-view-if-needed";
 
@@ -66,9 +67,11 @@ export default function ClientLayout({
 
   return (
     <Providers>
+      <SiteIntro />
       <div className=" flex flex-col w-screen">
         <NavBar currentPage={currentPage} onBreadcrumbClick={handleBreadcrumbClick} />
         <main
+          data-intro-main
           className="h-fit w-screen flex flex-col justify-center items-center"
           ref={(el) => {
             if (el) {

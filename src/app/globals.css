@@ -17,6 +17,10 @@
   }
 }
 
+body {
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
 /* Match button type to body: same family, size, weight */
 button {
     font-family: inherit;
@@ -71,4 +75,917 @@ button {
         100% { transform: translate(0, 0); }
     }
     }
-    
+
+/* ------------------------------------------------------------------
+   Stepped site intro
+   plain → type → layout → buttons → components → (removed)
+------------------------------------------------------------------- */
+:root {
+    --intro-hold: 560ms;
+    --intro-step: 900ms;
+    --intro-layout: 1200ms;
+    --intro-buttons: 1500ms;
+    --intro-components: 1400ms;
+    --intro-cross: 240ms;
+    --intro-ease: cubic-bezier(0.33, 1, 0.32, 1);
+}
+
+/* Shared shell while any intro phase is active */
+html[data-intro] {
+    color-scheme: light !important;
+}
+
+html[data-intro] body {
+    background: #fff !important;
+}
+
+html[data-intro] body,
+html[data-intro] body *:not([data-intro-guides]):not([data-intro-guides] *) {
+    pointer-events: none !important;
+}
+
+html[data-intro]:not([data-intro="plain"]) body,
+html[data-intro]:not([data-intro="plain"]) body *:not([data-intro-guides]):not([data-intro-guides] *) {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, font-size, font-weight, letter-spacing, line-height, padding, margin, width, max-width, min-width, min-height, gap, row-gap, column-gap, border-radius, border-width, box-shadow, opacity, filter, backdrop-filter, -webkit-backdrop-filter, font-family, text-transform !important;
+    transition-duration: var(--intro-step) !important;
+    transition-timing-function: var(--intro-ease) !important;
+    transition-behavior: allow-discrete !important;
+}
+
+html[data-intro="layout"] body,
+html[data-intro="layout"] body *:not([data-intro-guides]):not([data-intro-guides] *) {
+    transition-duration: var(--intro-layout) !important;
+}
+
+html[data-intro="buttons"] body,
+html[data-intro="buttons"] body *:not([data-intro-guides]):not([data-intro-guides] *) {
+    transition-duration: var(--intro-buttons) !important;
+}
+
+/* Components = annotate only. Page chrome is already final; freeze it.
+   Footer, theme, and buttons are excluded so they can ease instead of snapping. */
+html[data-intro="components"] body,
+html[data-intro="components"] body *:not([data-intro-guides]):not([data-intro-guides] *):not([data-intro-footer]):not([data-intro-footer] *):not([data-intro-theme]):not([data-intro-theme] *):not([data-intro-button]):not([data-intro-unit="identity"] img) {
+    transition: none !important;
+}
+
+html[data-intro="components"] [data-intro-button],
+html[data-intro="components"] [data-intro-unit="identity"] img {
+    transition-property: border-radius, background-color, color, border-color, border-width, padding, box-shadow, filter, opacity !important;
+    transition-duration: 480ms !important;
+    transition-timing-function: var(--intro-ease) !important;
+}
+
+html[data-intro][data-intro-lock],
+html[data-intro][data-intro-lock] body,
+html[data-intro][data-intro-lock] body *:not([data-intro-guides]):not([data-intro-guides] *) {
+    transition: none !important;
+    animation-duration: 0s !important;
+}
+
+/* ---- PLAIN + TYPE + LAYOUT + BUTTONS: document-like base ---- */
+/* No body padding — it desyncs fixed nav/footer from the 60% column and
+   causes an up/left jump when the intro unlocks. */
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"], [data-intro="buttons"]) body {
+    color: #000 !important;
+    padding: 0 !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    -webkit-font-smoothing: auto !important;
+}
+
+/* Keep document-tight leading only before layout settles. */
+html:is([data-intro="plain"], [data-intro="type"]) body {
+    line-height: 1.2 !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"], [data-intro="buttons"]) body *:not([data-intro-guides]):not([data-intro-guides] *) {
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Plain only: Times */
+html[data-intro="plain"] body,
+html[data-intro="plain"] body *:not([data-intro-guides]):not([data-intro-guides] *) {
+    font-family: "Times New Roman", Times, serif !important;
+}
+
+/* Type onward: designed sans */
+html:is([data-intro="type"], [data-intro="layout"], [data-intro="buttons"], [data-intro="components"]) body,
+html:is([data-intro="type"], [data-intro="layout"], [data-intro="buttons"], [data-intro="components"]) body *:not([data-intro-guides]):not([data-intro-guides] *) {
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif !important;
+}
+
+/* Keep flat chrome through type + layout */
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"]) body *:not([data-intro-guides]):not([data-intro-guides] *) {
+    color: #000 !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-radius: 0 !important;
+    border-color: transparent !important;
+}
+
+/* Tight document spacing only before the layout step */
+html:is([data-intro="plain"], [data-intro="type"]) body *:not([data-intro-guides]):not([data-intro-guides] *) {
+    margin: 0 !important;
+    gap: 0.35rem !important;
+    row-gap: 0.35rem !important;
+    column-gap: 0.35rem !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"]) body :is(h1, h2, h3) {
+    font-weight: 700 !important;
+    color: #000 !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"]) body h1 {
+    font-size: 2em !important;
+    margin: 0.67em 0 !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"]) body p {
+    margin: 1em 0 !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"]) body a {
+    color: #0000ee !important;
+    text-decoration: underline !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"]) body img {
+    border-radius: 0 !important;
+    border-width: 0 !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"], [data-intro="buttons"]) body button {
+    appearance: none !important;
+    background-color: #efefef !important;
+    color: #000 !important;
+    border: 1px solid #767676 !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    text-decoration: none !important;
+    box-sizing: border-box !important;
+}
+
+/* Document-size buttons only before layout — final box size from layout on
+   so the centered column doesn't jump up when the buttons step starts. */
+html:is([data-intro="plain"], [data-intro="type"]) body button {
+    padding: 2px 8px !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+html:is([data-intro="layout"], [data-intro="buttons"]) body button {
+    padding: 0 16px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+}
+
+/* Full-bleed document flow until layout step */
+html:is([data-intro="plain"], [data-intro="type"]) [data-section] {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"]) [data-section="about"] > * {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"]) [data-intro-measure] {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"]) .w-screen {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"]) [data-intro-nav] {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    z-index: auto !important;
+    background-color: transparent !important;
+    backdrop-filter: blur(0px) !important;
+    -webkit-backdrop-filter: blur(0px) !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    box-shadow: none !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"], [data-intro="buttons"]) [data-intro-footer] {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    z-index: 20 !important;
+    /* Match final pt-4 / pb-12 so unlocking doesn't shove the bar. */
+    background-color: #fff !important;
+    backdrop-filter: blur(0px) !important;
+    -webkit-backdrop-filter: blur(0px) !important;
+    padding-top: 1rem !important;
+    padding-bottom: 3rem !important;
+    box-shadow: none !important;
+    display: flex !important;
+}
+
+/* Flatten the snippet to plain mail text during early intro. */
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"], [data-intro="buttons"]) [data-intro-footer-snippet] > * {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    gap: 0 !important;
+    color: #000 !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"], [data-intro="buttons"]) [data-intro-footer-snippet] button {
+    opacity: 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    border: 0 !important;
+    pointer-events: none !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"], [data-intro="buttons"]) [data-intro-footer-icon] {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* Soft unlock for footer chrome once components begins. */
+html[data-intro="components"] [data-intro-footer],
+html[data-intro="components"] [data-intro-footer] * {
+    transition-property: opacity, visibility, background-color, background, color, border-radius, padding, gap, box-shadow, backdrop-filter, width, height, min-width, min-height !important;
+    transition-duration: 520ms !important;
+    transition-timing-function: var(--intro-ease) !important;
+}
+
+html[data-intro="components"] [data-intro-footer-icon] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition-delay: 80ms !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"], [data-intro="buttons"]) [data-intro-nav] [data-slot="list"] {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 0 0.75em !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"], [data-intro="buttons"]) [data-intro-nav] [data-slot="item"] {
+    color: #0000ee !important;
+    text-decoration: underline !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    white-space: normal !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"], [data-intro="buttons"]) [data-intro-nav] [data-slot="item"][data-current="true"] {
+    color: #000 !important;
+    text-decoration: none !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"], [data-intro="buttons"]) [data-intro-nav] [data-slot="separator"]::after {
+    content: "/";
+    color: #000;
+    font-size: 16px;
+    opacity: 1;
+}
+
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"], [data-intro="buttons"]) [data-intro-nav] [data-slot="separator"] {
+    padding: 0 !important;
+    margin: 0 0.4em !important;
+}
+
+html[data-intro="components"] [data-intro-nav] [data-slot="separator"]::after {
+    opacity: 0;
+    font-size: 0;
+    color: transparent;
+}
+
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"], [data-intro="buttons"]) body svg {
+    opacity: 0 !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"], [data-intro="buttons"]) .contribution-calendar svg {
+    opacity: 1 !important;
+}
+
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"], [data-intro="buttons"]) [data-intro-nav] svg {
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Hide icons without collapsing their slots — keeps meta/now-playing aligned. */
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"], [data-intro="buttons"]) :is(.w-3, .size-3\.5) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    color: transparent !important;
+}
+
+/* Keep the theme slot in the nav so it doesn't pop the layout when revealed. */
+html:is([data-intro="plain"], [data-intro="type"], [data-intro="layout"], [data-intro="buttons"]) [data-intro-theme] {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+html[data-intro="components"] [data-intro-theme],
+html[data-intro="components"] [data-intro-theme] * {
+    transition-property: opacity, visibility !important;
+    transition-duration: 420ms !important;
+    transition-timing-function: var(--intro-ease) !important;
+}
+
+html[data-intro="components"] [data-intro-theme] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition-delay: 120ms !important;
+}
+
+/* Buttons step is driven by WAAPI — no CSS transitions fighting radius/color. */
+html[data-intro="buttons"] body button,
+html[data-intro="buttons"] [data-intro-button],
+html[data-intro="buttons"] [data-intro-unit="identity"] img {
+    transition: none !important;
+    background-image: none !important;
+}
+
+html[data-intro] [data-intro-unit] {
+    transform-origin: top left;
+}
+
+/* ------------------------------------------------------------------
+   Guide chrome
+------------------------------------------------------------------- */
+.intro-guide-layer {
+    --guide: #2563eb;
+    --guide-soft: color-mix(in srgb, #2563eb 14%, transparent);
+    --guide-label: #1e40af;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none !important;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 280ms ease;
+    font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", Menlo, Consolas, monospace !important;
+}
+
+.intro-guide-layer--visible {
+    opacity: 1;
+}
+
+.intro-guide-layer--out {
+    opacity: 0;
+    transition: opacity 380ms ease;
+}
+
+.intro-step-hud {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px solid color-mix(in srgb, var(--guide) 40%, transparent);
+    background: color-mix(in srgb, #fff 90%, transparent);
+    color: var(--guide-label) !important;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    backdrop-filter: blur(8px);
+}
+
+.intro-step-hud__index {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: var(--guide) !important;
+}
+
+.intro-step-hud__title {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    min-width: 8.5rem;
+    transition: opacity 180ms ease;
+}
+
+.intro-step-hud__dots {
+    display: flex;
+    gap: 5px;
+    margin-left: 4px;
+}
+
+.intro-step-hud__skip {
+    margin-left: 2px;
+    padding: 2px 5px !important;
+    border: 1px solid color-mix(in srgb, var(--guide) 28%, transparent);
+    color: color-mix(in srgb, var(--guide-label) 70%, transparent) !important;
+    font-size: 9px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+}
+
+.intro-step-hud__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--guide) 25%, transparent);
+    transition: background 220ms ease, box-shadow 220ms ease;
+}
+
+.intro-step-hud__dot--on {
+    background: color-mix(in srgb, var(--guide) 55%, transparent);
+}
+
+.intro-step-hud__dot--current {
+    background: var(--guide);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--guide) 18%, transparent);
+}
+
+.intro-panel {
+    opacity: 0;
+    transition: opacity 320ms var(--intro-ease);
+    pointer-events: none !important;
+}
+
+.intro-panel--active {
+    opacity: 1;
+}
+
+.intro-panel--out {
+    opacity: 0 !important;
+    transition: opacity 240ms ease !important;
+}
+
+.intro-panel--dim {
+    opacity: 0 !important;
+}
+
+.intro-panel--ghost {
+    opacity: 1 !important;
+    transition: opacity 400ms ease !important;
+}
+
+.intro-panel--ghost .intro-layout__gutter,
+.intro-panel--ghost .intro-layout__band,
+.intro-panel--ghost .intro-layout__label {
+    opacity: 0 !important;
+    transition: opacity 320ms ease !important;
+}
+
+.intro-panel--ghost .intro-layout__v,
+.intro-panel--ghost .intro-layout__h {
+    opacity: 0.14 !important;
+    transition: opacity 320ms ease !important;
+}
+
+/* Type guides */
+.intro-type__cap {
+    position: fixed;
+    border: 1px solid color-mix(in srgb, var(--guide) 55%, transparent);
+    box-sizing: border-box;
+}
+
+.intro-type__line {
+    position: fixed;
+    height: 1px;
+    background: var(--guide);
+    opacity: 0.8;
+}
+
+.intro-type__chip {
+    position: fixed;
+    color: var(--guide-label) !important;
+    font-size: 9px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    background: color-mix(in srgb, #fff 88%, transparent) !important;
+    padding: 2px 5px !important;
+    border: 1px solid color-mix(in srgb, var(--guide) 35%, transparent);
+}
+
+.intro-type__chip--from {
+    opacity: 0.55;
+    text-decoration: line-through;
+}
+
+.intro-type__sample {
+    position: fixed;
+    width: 56px;
+    height: 56px;
+}
+
+.intro-type__sample-from,
+.intro-type__sample-to {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 34px !important;
+    line-height: 1 !important;
+    letter-spacing: -0.05em !important;
+}
+
+.intro-type__sample-from {
+    font-family: "Times New Roman", Times, serif !important;
+    color: color-mix(in srgb, var(--guide) 45%, transparent) !important;
+    animation: intro-type-out 700ms var(--intro-ease) forwards;
+}
+
+.intro-type__sample-to {
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif !important;
+    color: var(--guide) !important;
+    opacity: 0;
+    animation: intro-type-in 700ms var(--intro-ease) 120ms forwards;
+}
+
+@keyframes intro-type-out {
+    to { opacity: 0; transform: translateY(8px) scale(0.92); }
+}
+
+@keyframes intro-type-in {
+    from { opacity: 0; transform: translateY(-8px) scale(1.06); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Layout guides */
+.intro-layout {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.intro-layout__gutter {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 5px,
+        var(--guide-soft) 5px,
+        var(--guide-soft) 6px
+    );
+}
+
+.intro-layout__gutter--left {
+    left: 0;
+}
+
+.intro-layout__band {
+    position: absolute;
+    border: 1px dashed color-mix(in srgb, var(--guide) 40%, transparent);
+    background: color-mix(in srgb, var(--guide) 3%, transparent);
+    box-sizing: border-box;
+}
+
+.intro-layout__v,
+.intro-layout__h {
+    position: absolute;
+    background: var(--guide);
+    opacity: 0.5;
+}
+
+.intro-layout__v {
+    top: 0;
+    bottom: 0;
+    width: 1px;
+}
+
+.intro-layout__v--center {
+    opacity: 0.22;
+    background-image: linear-gradient(
+        to bottom,
+        var(--guide) 0 4px,
+        transparent 4px 10px
+    );
+    background-size: 1px 10px;
+    background-repeat: repeat-y;
+    background-color: transparent;
+}
+
+.intro-layout__h {
+    left: 0;
+    right: 0;
+    height: 1px;
+}
+
+.intro-layout__label {
+    position: absolute;
+    color: var(--guide-label) !important;
+    font-size: 9px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+    opacity: 0.8;
+    background: color-mix(in srgb, #fff 82%, transparent) !important;
+    padding: 2px 4px !important;
+}
+
+.intro-layout__label--margin-l {
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    transform-origin: left center;
+}
+
+.intro-layout__label--margin-r {
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    transform-origin: left center;
+}
+
+/* Button / radius guides */
+.intro-buttons__card {
+    position: fixed;
+    border: 1px solid color-mix(in srgb, var(--guide) 55%, transparent);
+    background: transparent;
+    box-sizing: border-box;
+    overflow: visible;
+    pointer-events: none !important;
+}
+
+.intro-buttons__svg {
+    display: block;
+    overflow: visible;
+}
+
+.intro-buttons__tick {
+    stroke: color-mix(in srgb, var(--guide) 45%, transparent);
+    opacity: 0.85;
+}
+
+.intro-buttons__arc {
+    stroke: var(--guide);
+    opacity: 1;
+}
+
+.intro-buttons__tag {
+    position: fixed;
+    color: var(--guide-label) !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    line-height: 1 !important;
+    background: color-mix(in srgb, #fff 92%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--guide) 30%, transparent);
+    padding: 2px 5px !important;
+}
+
+.intro-buttons__legend {
+    position: fixed;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    gap: 4px 10px;
+    align-items: center;
+    padding: 8px 10px !important;
+    background: color-mix(in srgb, #fff 94%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--guide) 35%, transparent);
+    box-shadow: 0 8px 24px color-mix(in srgb, #2563eb 8%, transparent);
+}
+
+.intro-buttons__legend-label {
+    grid-column: 1 / -1;
+    color: var(--guide-label) !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+}
+
+.intro-buttons__legend-track {
+    grid-column: 1 / -1;
+    height: 4px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--guide) 16%, transparent);
+    overflow: hidden;
+}
+
+.intro-buttons__legend-fill {
+    display: block;
+    height: 100%;
+    width: 0%;
+    border-radius: inherit;
+    background: var(--guide);
+}
+
+.intro-buttons__legend-values {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    color: var(--guide-label) !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.intro-buttons__legend-values [data-intro-radius-readout] {
+    color: var(--guide) !important;
+    min-width: 1.5rem;
+    text-align: center;
+}
+
+.intro-buttons__meta {
+    position: fixed;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    opacity: 0;
+}
+
+.intro-buttons__swatch {
+    width: 12px;
+    height: 12px;
+    border: 1px solid #111;
+    box-sizing: border-box;
+    border-radius: 3px;
+}
+
+.intro-buttons__swatch--primary {
+    background: #006fee;
+    border-color: #006fee;
+}
+
+.intro-buttons__swatch--secondary {
+    background: #fff;
+    border: 2px solid #d4d4d8;
+}
+
+.intro-buttons__swatch--avatar {
+    background: #f4f4f5;
+    border-color: #a1a1aa;
+    border-radius: 4px;
+}
+
+.intro-buttons__note {
+    color: var(--guide-label) !important;
+    font-size: 9px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    background: color-mix(in srgb, #fff 92%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--guide) 22%, transparent);
+    padding: 2px 5px !important;
+}
+
+/* Component unit guides */
+.intro-unit-guide {
+    position: fixed;
+    box-sizing: border-box;
+    z-index: 1;
+    border: 1.5px solid color-mix(in srgb, var(--guide) 75%, transparent);
+    border-radius: 0;
+    background: color-mix(in srgb, var(--guide) 3%, transparent);
+    pointer-events: none !important;
+    opacity: 0;
+    transition: opacity 280ms ease;
+}
+
+.intro-unit-guide.intro-panel--active {
+    opacity: 1;
+}
+
+.intro-unit-guide__corner {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-color: var(--guide);
+    border-style: solid;
+    opacity: 0.95;
+}
+
+.intro-unit-guide__corner--tl {
+    top: -1px;
+    left: -1px;
+    border-width: 2px 0 0 2px;
+}
+
+.intro-unit-guide__corner--tr {
+    top: -1px;
+    right: -1px;
+    border-width: 2px 2px 0 0;
+}
+
+.intro-unit-guide__corner--br {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 2px 2px 0;
+}
+
+.intro-unit-guide__corner--bl {
+    bottom: -1px;
+    left: -1px;
+    border-width: 0 0 2px 2px;
+}
+
+.intro-unit-guide__label {
+    position: absolute;
+    top: -9px;
+    left: 12px;
+    z-index: 2;
+    color: var(--guide-label) !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+    background: #fff !important;
+    border: 1px solid color-mix(in srgb, var(--guide) 35%, transparent);
+    padding: 3px 6px !important;
+}
+
+.intro-unit-guide__size {
+    position: absolute;
+    right: 12px;
+    bottom: -9px;
+    z-index: 2;
+    color: var(--guide-label) !important;
+    font-size: 9px !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+    background: #fff !important;
+    border: 1px solid color-mix(in srgb, var(--guide) 28%, transparent);
+    padding: 3px 6px !important;
+    opacity: 0.9;
+}
+
+.intro-unit-guide--active {
+    border-color: var(--guide);
+    background: color-mix(in srgb, var(--guide) 6%, transparent);
+}
+
+.intro-chrome-guide {
+    position: fixed;
+    box-sizing: border-box;
+    z-index: 6;
+    border: 1.5px solid color-mix(in srgb, var(--guide) 70%, transparent);
+    background: color-mix(in srgb, var(--guide) 4%, transparent);
+    border-radius: 8px;
+    opacity: 0;
+    transition: opacity 280ms var(--intro-ease);
+    pointer-events: none !important;
+}
+
+.intro-chrome-guide--active,
+.intro-chrome-guide.intro-panel--active {
+    opacity: 1;
+}
+
+.intro-chrome-guide__label {
+    position: absolute;
+    top: -9px;
+    left: 8px;
+    z-index: 2;
+    color: var(--guide-label) !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+    background: #fff !important;
+    border: 1px solid color-mix(in srgb, var(--guide) 35%, transparent);
+    padding: 3px 6px !important;
+}

@@ -276,8 +276,8 @@ function MetaItem({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-3 min-w-0">
-      <span className="text-xs uppercase tracking-widest text-default-500 leading-none">
+    <div className="flex min-w-0 flex-col gap-2">
+      <span className="text-xs uppercase leading-none tracking-widest text-default-500">
         {label}
       </span>
       {children}
@@ -340,7 +340,7 @@ export default function AboutBanners() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-start gap-x-10 gap-y-5 sm:gap-x-12">
+      <div className="grid grid-cols-1 items-start gap-x-8 gap-y-5 sm:grid-cols-3">
         <MetaItem label="Location">
           <HoverPopover
             content={
@@ -419,8 +419,8 @@ export default function AboutBanners() {
         </MetaItem>
       </div>
 
-      <div className="flex items-center gap-1.5 text-sm text-default-600 min-w-0 leading-none">
-        <span className="inline-flex items-center justify-center shrink-0 size-3.5 [&_svg]:block text-[#1DB954]">
+      <div className="flex min-w-0 items-center gap-1.5 text-sm leading-none text-default-600">
+        <span className="inline-flex size-3.5 shrink-0 items-center justify-center text-[#1DB954] [&_svg]:block">
           <HugeiconsIcon icon={SpotifyIcon} size={14} />
         </span>
         <span className="shrink-0 leading-none">Now Playing —</span>
@@ -428,7 +428,7 @@ export default function AboutBanners() {
           href={song.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="truncate leading-none underline underline-offset-[3px] decoration-default-300 hover:text-foreground hover:decoration-default-500 transition-colors"
+          className="truncate leading-none underline decoration-default-300 underline-offset-[3px] transition-colors hover:text-foreground hover:decoration-default-500"
         >
           {song.title} · {song.artist}
         </a>
